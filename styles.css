@@ -1,0 +1,176 @@
+:root {
+  color-scheme: dark;
+  --background: #03120d;
+  --surface: rgba(7, 35, 24, 0.82);
+  --text: #d8ffe9;
+  --muted: #8db6a0;
+  --accent: #53ff9a;
+  --line: rgba(83, 255, 154, 0.28);
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--text);
+}
+
+.digital-rain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  color: rgba(83, 255, 154, 0.13);
+  font: 700 clamp(1rem, 2vw, 1.5rem)/1.35 monospace;
+  letter-spacing: 0.45em;
+  white-space: pre-wrap;
+  word-break: break-all;
+  animation: fall 18s linear infinite;
+  pointer-events: none;
+}
+
+.site-header,
+main,
+.site-footer {
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand,
+nav a,
+a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand {
+  color: var(--accent);
+  font: 700 0.85rem/1 monospace;
+  letter-spacing: 0.12em;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+nav a {
+  font-size: 0.9rem;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.hero {
+  display: grid;
+  align-content: center;
+  min-height: min(70vh, 40rem);
+  padding-block: 5rem;
+}
+
+.eyebrow,
+.section-label {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  font: 700 0.75rem/1.2 monospace;
+  letter-spacing: 0.14em;
+}
+
+h1,
+h2,
+p {
+  max-width: 42rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 8vw, 5.5rem);
+  line-height: 1.05;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+.hero-copy {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.content-section {
+  padding-block: 5rem;
+  border-top: 1px solid var(--line);
+}
+
+.content-section p:not(.section-label) {
+  color: var(--muted);
+}
+
+.game-placeholder {
+  min-height: 16rem;
+  background: var(--surface);
+}
+
+.site-footer {
+  padding-block: 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@keyframes fall {
+  from { transform: translateY(-35%); }
+  to { transform: translateY(35%); }
+}
+
+@media (max-width: 560px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav {
+    justify-content: flex-start;
+  }
+
+  .hero,
+  .content-section {
+    padding-block: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .digital-rain { animation: none; }
+}
