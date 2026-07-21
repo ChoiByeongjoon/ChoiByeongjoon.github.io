@@ -167,11 +167,18 @@
   function step() {
     if (!running || paused || gameOver) return;
     direction = { ...nextDirection };
-    const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
+    let nextMove = { ...direction };
+    let head = { x: snake[0].x + nextMove.x, y: snake[0].y + nextMove.y };
     const hitWall = head.x < 0 || head.x >= columns || head.y < 0 || head.y >= rows;
+    if (hitWall) {
+      nextMove = { x: -nextMove.x, y: -nextMove.y };
+      direction = { ...nextMove };
+      nextDirection = { ...nextMove };
+      head = { x: snake[0].x + nextMove.x, y: snake[0].y + nextMove.y };
+    }
     const hitSelf = snake.some((segment) => samePosition(segment, head));
     const hitEnemy = enemy.active && !enemy.exploding && samePosition(enemy.position, head);
-    if (hitWall || hitSelf || hitEnemy) { endGame(hitEnemy ? "적과 충돌했습니다" : "벽 또는 몸에 충돌했습니다"); return; }
+    if (hitSelf || hitEnemy) { endGame(hitEnemy ? "적과 충돌했습니다" : "몸에 충돌했습니다"); return; }
     snake.unshift(head);
     if (samePosition(head, food)) { score += 10; highScore = Math.max(highScore, score); localStorage.setItem("worm-high-score", String(highScore)); placeFood(); }
     else snake.pop();
