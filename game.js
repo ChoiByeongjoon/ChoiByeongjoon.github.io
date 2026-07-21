@@ -167,15 +167,8 @@
   function step() {
     if (!running || paused || gameOver) return;
     direction = { ...nextDirection };
-    let nextMove = { ...direction };
-    let head = { x: snake[0].x + nextMove.x, y: snake[0].y + nextMove.y };
-    const hitWall = head.x < 0 || head.x >= columns || head.y < 0 || head.y >= rows;
-    if (hitWall) {
-      nextMove = { x: -nextMove.x, y: -nextMove.y };
-      direction = { ...nextMove };
-      nextDirection = { ...nextMove };
-      head = { x: snake[0].x + nextMove.x, y: snake[0].y + nextMove.y };
-    }
+    const wrap = (value, limit) => (value + limit) % limit;
+    const head = { x: wrap(snake[0].x + direction.x, columns), y: wrap(snake[0].y + direction.y, rows) };
     const hitSelf = snake.some((segment) => samePosition(segment, head));
     const hitEnemy = enemy.active && !enemy.exploding && samePosition(enemy.position, head);
     if (hitSelf || hitEnemy) { endGame(hitEnemy ? "적과 충돌했습니다" : "몸에 충돌했습니다"); return; }
